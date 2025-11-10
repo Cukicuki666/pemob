@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presentasi - Sistem Klasifikasi Sampah Mobile</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            overflow: hidden;
+        }
+
+        .presentation-container {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+        }
+
+        .slide {
+            width: 100%;
+            height: 100%;
+            display: none;
+            padding: 60px;
+            position: absolute;
+            top: 0;
+            left: 0;
+            background: white;
+            border-radius: 20px;
+            margin: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow-y: auto;
+        }
+
+        .slide.active {
+            display: block;
+            animation: slideIn 0.5s ease-in-out;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .slide h1 {
+            font-size: 3em;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            text-align: center;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .slide h2 {
+            font-size: 2.5em;
+            color: #34495e;
+            margin-bottom: 25px;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+
+        .slide h3 {
+            font-size: 1.8em;
+            color: #2980b9;
+            margin: 20px 0 15px 0;
+        }
+
+        .slide p, .slide li {
+            font-size: 1.3em;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            color: #555;
+        }
+
+        .slide ul {
+            margin-left: 30px;
+            margin-bottom: 20px;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            padding: 30px;
+            border-radius: 15px;
+            color: white;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .feature-card h3 {
+            color: white;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            margin: 30px 0;
+        }
+
+        .tech-item {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 25px;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .navigation {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+            z-index: 1000;
+        }
+
+        .nav-btn {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .slide-counter {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            z-index: 1000;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, #a8edea 0%, #fed6e3 100%);
+            padding: 2px 8px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        .code-block {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 20px;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            margin: 20px 0;
+            overflow-x: auto;
+        }
+
+        .architecture-diagram {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .architecture-box {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            margin: 10px;
+            border-radius: 10px;
+            min-width: 150px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation-container">
+        <div class="slide-counter">
+            <span id="current-slide">1</span> / <span id="total-slides">8</span>
+        </div>
+
+        <!-- Slide 1: Judul -->
+        <div class="slide active">
+            <h1>🗑️ SISTEM KLASIFIKASI SAMPAH MOBILE</h1>
+            <div style="text-align: center; margin-top: 50px;">
+                <h2>Aplikasi Flutter untuk Monitoring dan Klasifikasi Sampah</h2>
+                <p style="font-size: 1.5em; margin-top: 30px; color: #7f8c8d;">
+                    Menggunakan teknologi <span class="highlight">IoT</span> dan <span class="highlight">MQTT</span> 
+                    untuk monitoring real-time
+                </p>
+                <div style="margin-top: 50px;">
+                    <p style="font-size: 1.2em; color: #95a5a6;">
+                        Dibuat dengan ❤️ menggunakan Flutter
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2: Latar Belakang -->
+        <div class="slide">
+            <h2>📋 Latar Belakang</h2>
+            <h3>Masalah yang Dihadapi:</h3>
+            <ul>
+                <li>Kesulitan dalam <span class="highlight">klasifikasi sampah</span> secara manual</li>
+                <li>Kurangnya <span class="highlight">monitoring real-time</span> kondisi sampah</li>
+                <li>Perlu sistem yang dapat <span class="highlight">mengintegrasikan sensor IoT</span></li>
+                <li>Dibutuhkan aplikasi mobile yang <span class="highlight">user-friendly</span></li>
+            </ul>
+            
+            <h3>Solusi yang Ditawarkan:</h3>
+            <ul>
+                <li>Aplikasi mobile Flutter dengan <span class="highlight">UI/UX modern</span></li>
+                <li>Integrasi dengan <span class="highlight">sensor IoT</span> melalui MQTT</li>
+                <li>Sistem <span class="highlight">klasifikasi otomatis</span> sampah</li>
+                <li>Dashboard <span class="highlight">real-time monitoring</span></li>
+            </ul>
+        </div>
+
+        <!-- Slide 3: Fitur Utama -->
+        <div class="slide">
+            <h2>🚀 Fitur Utama Aplikasi</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h3>📊 Dashboard</h3>
+                    <p>Monitoring real-time data sensor dan status sistem klasifikasi sampah</p>
+                </div>
+                <div class="feature-card">
+                    <h3>🔧 Sensor Page</h3>
+                    <p>Konfigurasi dan monitoring sensor IoT yang terhubung</p>
+                </div>
+                <div class="feature-card">
+                    <h3>📈 History</h3>
+                    <p>Riwayat data klasifikasi dan analisis tren sampah</p>
+                </div>
+                <div class="feature-card">
+                    <h3>⚙️ Settings</h3>
+                    <p>Pengaturan aplikasi, tema, dan konfigurasi sistem</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Teknologi yang Digunakan -->
+        <div class="slide">
+            <h2>🛠️ Teknologi yang Digunakan</h2>
+            
+            <h3>Frontend (Mobile App):</h3>
+            <div class="tech-stack">
+                <div class="tech-item">Flutter</div>
+                <div class="tech-item">Dart</div>
+                <div class="tech-item">Material Design</div>
+                <div class="tech-item">Provider (State Management)</div>
+            </div>
+
+            <h3>Backend & Communication:</h3>
+            <div class="tech-stack">
+                <div class="tech-item">MQTT Client</div>
+                <div class="tech-item">HTTP API</div>
+                <div class="tech-item">Shared Preferences</div>
+                <div class="tech-item">REST API</div>
+            </div>
+
+            <h3>UI/UX Libraries:</h3>
+            <div class="tech-stack">
+                <div class="tech-item">FL Chart</div>
+                <div class="tech-item">Lottie Animations</div>
+                <div class="tech-item">Font Awesome</div>
+                <div class="tech-item">Cupertino Icons</div>
+            </div>
+        </div>
+
+        <!-- Slide 5: Arsitektur Sistem -->
+        <div class="slide">
+            <h2>🏗️ Arsitektur Sistem</h2>
+            <div class="architecture-diagram">
+                <div class="architecture-box">📱 Flutter App</div>
+                <div style="font-size: 2em; margin: 20px;">⬇️</div>
+                <div class="architecture-box">🌐 MQTT Service</div>
+                <div style="font-size: 2em; margin: 20px;">⬇️</div>
+                <div class="architecture-box">🔌 IoT Sensors</div>
+            </div>
+            
+            <h3>Komponen Utama:</h3>
+            <ul>
+                <li><span class="highlight">MqttService</span> - Menangani komunikasi dengan broker MQTT</li>
+                <li><span class="highlight">ApiService</span> - Mengelola HTTP requests ke server</li>
+                <li><span class="highlight">SensorDataService</span> - Memproses data dari sensor</li>
+                <li><span class="highlight">ThemeService</span> - Mengelola tema aplikasi (dark/light mode)</li>
+            </ul>
+        </div>
+
+        <!-- Slide 6: Struktur Aplikasi -->
+        <div class="slide">
+            <h2>📁 Struktur Aplikasi</h2>
+            
+            <div class="code-block">
+lib/
+├── main.dart                 # Entry point aplikasi
+├── pages/                   # Halaman-halaman aplikasi
+│   ├── dashboard_page.dart  # Dashboard utama
+│   ├── sensor_page.dart     # Halaman sensor
+│   ├── history_page.dart    # Riwayat data
+│   ├── settings_page.dart   # Pengaturan
+│   └── splash_page.dart     # Splash screen
+└── services/               # Layanan aplikasi
+    ├── mqtt_service.dart   # MQTT communication
+    ├── api_service.dart    # HTTP API calls
+    ├── sensor_data_service.dart # Sensor data processing
+    └── theme_service.dart  # Theme management
+            </div>
+
+            <h3>Navigasi Aplikasi:</h3>
+            <ul>
+                <li><span class="highlight">Bottom Navigation</span> dengan 4 tab utama</li>
+                <li><span class="highlight">Splash Screen</span> untuk loading awal</li>
+                <li><span class="highlight">State Management</span> menggunakan Provider pattern</li>
+            </ul>
+        </div>
+
+        <!-- Slide 7: Implementasi Fitur -->
+        <div class="slide">
+            <h2>⚡ Implementasi Fitur</h2>
+            
+            <h3>1. Real-time Data Monitoring:</h3>
+            <ul>
+                <li>Koneksi MQTT untuk <span class="highlight">real-time updates</span></li>
+                <li>Dashboard dengan <span class="highlight">grafik interaktif</span> menggunakan FL Chart</li>
+                <li>Notifikasi otomatis untuk <span class="highlight">status sensor</span></li>
+            </ul>
+
+            <h3>2. Klasifikasi Sampah:</h3>
+            <ul>
+                <li>Algoritma <span class="highlight">machine learning</span> untuk klasifikasi</li>
+                <li>Kategori sampah: <span class="highlight">Organik, Anorganik, B3</span></li>
+                <li>Riwayat klasifikasi dengan <span class="highlight">timestamp</span></li>
+            </ul>
+
+            <h3>3. User Experience:</h3>
+            <ul>
+                <li><span class="highlight">Dark/Light mode</span> yang dapat diatur</li>
+                <li>Animasi <span class="highlight">Lottie</span> untuk feedback visual</li>
+                <li>UI yang <span class="highlight">responsive</span> dan modern</li>
+            </ul>
+        </div>
+
+        <!-- Slide 8: Kesimpulan -->
+        <div class="slide">
+            <h2>🎯 Kesimpulan</h2>
+            
+            <h3>Keunggulan Aplikasi:</h3>
+            <ul>
+                <li>✅ <span class="highlight">Cross-platform</span> - Berjalan di Android & iOS</li>
+                <li>✅ <span class="highlight">Real-time monitoring</span> dengan MQTT</li>
+                <li>✅ <span class="highlight">User-friendly interface</span> dengan Material Design</li>
+                <li>✅ <span class="highlight">Scalable architecture</span> dengan Provider pattern</li>
+                <li>✅ <span class="highlight">Modern UI/UX</span> dengan animasi dan tema</li>
+            </ul>
+
+            <h3>Manfaat:</h3>
+            <ul>
+                <li>🔹 Mempermudah <span class="highlight">klasifikasi sampah</span></li>
+                <li>🔹 Monitoring <span class="highlight">real-time</span> kondisi sistem</li>
+                <li>🔹 Data analytics untuk <span class="highlight">pengambilan keputusan</span></li>
+                <li>🔹 Kontribusi terhadap <span class="highlight">lingkungan yang lebih bersih</span></li>
+            </ul>
+
+            <div style="text-align: center; margin-top: 50px;">
+                <h2 style="color: #27ae60;">Terima Kasih! 🙏</h2>
+                <p style="font-size: 1.3em; color: #7f8c8d;">
+                    Sistem Klasifikasi Sampah Mobile - Solusi Modern untuk Lingkungan yang Lebih Baik
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="navigation">
+        <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)">← Sebelumnya</button>
+        <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)">Selanjutnya →</button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        
+        document.getElementById('total-slides').textContent = totalSlides;
+
+        function showSlide(n) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (n + totalSlides) % totalSlides;
+            slides[currentSlide].classList.add('active');
+            
+            document.getElementById('current-slide').textContent = currentSlide + 1;
+            
+            // Update navigation buttons
+            document.getElementById('prevBtn').disabled = currentSlide === 0;
+            document.getElementById('nextBtn').disabled = currentSlide === totalSlides - 1;
+        }
+
+        function changeSlide(direction) {
+            if (direction === 1 && currentSlide < totalSlides - 1) {
+                showSlide(currentSlide + 1);
+            } else if (direction === -1 && currentSlide > 0) {
+                showSlide(currentSlide - 1);
+            }
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                changeSlide(1);
+            } else if (e.key === 'ArrowLeft') {
+                changeSlide(-1);
+            }
+        });
+
+        // Initialize
+        showSlide(0);
+    </script>
+</body>
+</html>
+
+
